@@ -41,8 +41,8 @@ flowchart LR
 
 ## Escopo do produto
 
-- **4 ofertas comerciais:** Pet Shop & Casa de Ração, Banho & Tosa, Hortifrúti & Mercearia, Perfumaria & Cosméticos
-- **5 PWAs:** App Banho & Tosa, App do Dono (multi-lojas), Catálogo Online, Portal do Contador, Portal de Parceiros
+- **12 vertentes com instaladores publicados** sobre um núcleo compartilhado e modular (entre elas Pet Shop, Banho & Tosa, Hortifrúti e Perfumaria)
+- **PWAs:** App do Dono (multi-lojas), Catálogo Online, Portal do Contador e outros
 - **Distribuição:** instalador Windows (Inno Setup) com verificação de integridade
 
 ## Decisões de arquitetura (ADRs públicos)
@@ -52,6 +52,14 @@ flowchart LR
 | [ADR-001](docs/adr/ADR-001-offline-first.md) | Operação offline-first no balcão com sincronização serverless |
 | [ADR-002](docs/adr/ADR-002-pki-ed25519.md) | Licenças e atualizações assinadas com PKI Ed25519 |
 | [ADR-003](docs/adr/ADR-003-engenharia-financeira-decimal.md) | Dinheiro em `Decimal`/centavos e proteção contra condições de corrida |
+| [ADR-004](docs/adr/ADR-004-laboratorio-appsec.md) | Laboratório próprio de AppSec (OWASP) e caos de balcão: 322 cenários, 0 falhas abertas |
+| [ADR-005](docs/adr/ADR-005-motor-midia-ffmpeg.md) | Motor de automação de mídia em Python + FFmpeg |
+
+## Postmortems
+
+| Caso | Resumo |
+|---|---|
+| [PM-001](docs/postmortem/PM-001-backup-reenvio-em-loop.md) | Erro silencioso na 2.ª cópia do backup gerava reenvio em loop a cada 20 min; zerado com backoff e deduplicação |
 
 ## Núcleo compartilhado
 
@@ -63,15 +71,16 @@ Um núcleo versionado (`fluxo-core`, Python/Django) concentra o que é comum a t
 - Defesas contra XSS, CSRF, SSRF (incluindo DNS rebinding e redirects), XXE, Formula/DDE Injection, Zip-Bomb, Path Traversal e IDOR entre lojas
 - Cofre de credenciais via Windows DPAPI e backups cifrados, com atenção à LGPD
 - Cadeia de suprimentos: bytecode compilado, verificação SHA-256, imagens Docker fixadas por digest `@sha256` e dependências com `--require-hashes`
-- Auditoria de segurança em laboratório isolado e remediação de CVEs com `pip-audit`
+- Laboratório próprio de AppSec e caos de balcão: **322 cenários executados e remediados (0/322 falhas)**, ver [ADR-004](docs/adr/ADR-004-laboratorio-appsec.md)
+- Remediação de CVEs com `pip-audit`
 
 ## Qualidade
 
-Mais de **1.500 testes automatizados**: unitários, integração, regressão Django, PWA e validação visual headless em desktop e mobile.
+Mais de **3.500 testes automatizados**, cobrindo núcleo, nuvem, vertentes, Painel Central, contratos entre serviços e E2E visual em desktop e mobile.
 
 ## Stack
 
-Python · Django · SQLite (WAL) · Waitress · Google Cloud Run · Firestore · Cloud Storage · Docker · PWA · Inno Setup
+Python · Django · SQLite (WAL) · Waitress · Google Cloud Run · Firestore · Cloud Storage · Docker · PWA · Inno Setup · FFmpeg
 
 ## Contato
 

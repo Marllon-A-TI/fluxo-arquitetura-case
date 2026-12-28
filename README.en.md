@@ -41,8 +41,8 @@ flowchart LR
 
 ## Product scope
 
-- **4 commercial offers:** Pet Shop & Feed Store, Grooming, Produce & Grocery, Perfumery & Cosmetics
-- **5 PWAs:** Grooming App, multi-store Owner App, Online Catalog, Accountant Portal, Partner Portal
+- **12 verticals with published installers** on a shared, modular core (including Pet Shop, Grooming, Produce and Perfumery)
+- **PWAs:** multi-store Owner App, Online Catalog, Accountant Portal and others
 - **Distribution:** Windows installer (Inno Setup) with integrity verification
 
 ## Architecture decisions (public ADRs)
@@ -52,6 +52,14 @@ flowchart LR
 | [ADR-001](docs/adr/ADR-001-offline-first.md) | Offline-first point of sale with serverless sync |
 | [ADR-002](docs/adr/ADR-002-pki-ed25519.md) | Licenses and updates signed with an Ed25519 PKI |
 | [ADR-003](docs/adr/ADR-003-engenharia-financeira-decimal.md) | Money as `Decimal`/cents and race-condition protection |
+| [ADR-004](docs/adr/ADR-004-laboratorio-appsec.md) | In-house AppSec (OWASP) and point-of-sale chaos lab: 322 scenarios, 0 open failures |
+| [ADR-005](docs/adr/ADR-005-motor-midia-ffmpeg.md) | Media automation engine in Python + FFmpeg |
+
+## Postmortems
+
+| Case | Summary |
+|---|---|
+| [PM-001](docs/postmortem/PM-001-backup-reenvio-em-loop.md) | A silent error on the second backup copy caused a re-upload loop every 20 min; brought to zero with backoff and deduplication |
 
 (ADRs are written in Portuguese.)
 
@@ -69,7 +77,7 @@ A versioned core (`fluxo-core`, Python/Django) holds what every vertical shares 
 
 ## Quality
 
-More than **1,500 automated tests**: unit, integration, Django regression, PWA and headless visual checks on desktop and mobile.
+More than **3,500 automated tests**, covering the core, cloud, verticals, Central Panel, service contracts and visual E2E on desktop and mobile.
 
 ## Stack
 
